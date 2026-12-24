@@ -12,3 +12,4 @@ playwright/.cache/
 Thumbs.db
 # Machine-specific OpenCode configuration
 /opencode.json
+retest-results/

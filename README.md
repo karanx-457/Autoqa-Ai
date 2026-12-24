@@ -157,3 +157,67 @@ and dashboard features are outside the current module's scope.
 
 Built using Microsoft's open-source Playwright Test Agents,
 Playwright MCP, and OpenCode.
+
+## AI Retesting and Regression Agent
+
+The Retesting Agent accepts a structured bug report and
+automatically executes the relevant Playwright tests to
+verify whether a reported bug has been resolved.
+
+### Features
+
+- Bug report JSON input
+- Targeted automated retesting
+- Repeated test execution
+- Unstable test outcome detection
+- Regression testing
+- Test integrity verification during retesting
+- JSON verification reports
+- Failure trace collection
+- AI-powered orchestration through OpenCode
+
+### Run the Retesting Engine
+
+```powershell
+node retest-agent.cjs tests/retest-counter.spec.ts
+```
+
+### Run the Complete Verification Workflow
+
+```powershell
+node retest-bug.cjs bug-report.json
+```
+
+### Run the AI Retesting Agent
+
+Start OpenCode and enter:
+
+Use the retesting-agent subagent to verify bug-report.json.
+
+### Verified Demo Results
+
+Bug ID: BUG-001
+
+Before fix:
+
+- Expected counter value: 1
+- Actual counter value: 2
+- Tests passed: 0/2
+
+After fix:
+
+- Targeted retest: PASSED
+- Tests passed: 2/2
+- Selected regression tests: PASSED
+- Overall verdict: READY_FOR_REVIEW
+
+### Important Limitations
+
+The sample bug report references a local demonstration run.
+Original baseline hash verification is not available for that run.
+
+Generated reports and traces are stored locally inside
+retest-results/ and are excluded from Git.
+
+Integration with the team's external Bug Reporting Agent and
+backend must be verified using its actual JSON schema.

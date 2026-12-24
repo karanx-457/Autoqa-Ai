@@ -1,0 +1,16 @@
+{
+    "bugId": "BUG-001",
+    "title": "Counter increments by two instead of one",
+    "severity": "medium",
+    "testFile": "tests/retest-counter.spec.ts",
+    "baseline": {
+        "runId": "be1a5609-f4e1-4108-a130-f920f7d6426d",
+        "status": "FAILED",
+        "expected": "1",
+        "actual": "2"
+    },
+    "fixRef": "local-counter-fix",
+    "regressionTests": [
+        "tests/retest-counter-regression.spec.ts"
+    ]
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Retesting Demo</title>
+</head>
+<body>
+
+    <h1>Counter Application</h1>
+
+    <p id="count">0</p>
+
+    <button id="increment">Increment</button>
+
+    <script>
+        let count = 0;
+
+        document
+            .getElementById("increment")
+            .addEventListener("click", () => {
+
+                // Intentional bug
+                count += 1;
+
+                document.getElementById("count")
+                    .textContent = count;
+            });
+    </script>
+
+</body>
+</html>
